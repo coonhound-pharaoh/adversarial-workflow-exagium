@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://anthropic.local/adversarial-document-workflow/artifact_registry.schema.json",
+  "title": "Artifact Registry",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["id", "type", "path", "status"],
+    "properties": {
+      "id": { "type": "string", "minLength": 1 },
+      "type": {
+        "enum": [
+          "objective_contract",
+          "evidence_ledger",
+          "revision_plan",
+          "red_team_review",
+          "integrated_plan",
+          "work_package",
+          "implementation_report",
+          "validation_report",
+          "verification_report",
+          "final_audit",
+          "state"
+        ]
+      },
+      "path": { "type": "string", "minLength": 1 },
+      "status": {
+        "enum": [
+          "draft",
+          "approved",
+          "rejected",
+          "superseded",
+          "implemented",
+          "validated",
+          "verified",
+          "failed",
+          "blocked"
+        ]
+      },
+      "created_at": { "type": "string" },
+      "notes": { "type": "string" }
+    }
+  }
+}

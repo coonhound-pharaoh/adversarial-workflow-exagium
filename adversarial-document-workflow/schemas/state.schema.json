@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://anthropic.local/adversarial-document-workflow/state.schema.json",
+  "title": "Workflow State",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "workflow_id",
+    "mode",
+    "rigor",
+    "current_stage",
+    "objective",
+    "target_paths",
+    "artifacts",
+    "work_packages",
+    "open_questions",
+    "blocked",
+    "block_reason"
+  ],
+  "properties": {
+    "workflow_id": { "type": "string", "minLength": 1 },
+    "mode": { "enum": ["create", "revise"] },
+    "rigor": { "enum": ["expedited", "standard", "high"] },
+    "current_stage": { "type": "string", "minLength": 1 },
+    "objective": { "type": "string" },
+    "target_paths": { "type": "array", "items": { "type": "string" } },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "type", "path", "status"],
+        "properties": {
+          "id": { "type": "string" },
+          "type": { "type": "string" },
+          "path": { "type": "string" },
+          "status": { "type": "string" }
+        }
+      }
+    },
+    "work_packages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "status"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^WP-[0-9]{3,}$" },
+          "status": {
+            "enum": ["draft", "approved", "implemented", "validated", "verified", "failed"]
+          }
+        }
+      }
+    },
+    "open_questions": { "type": "array", "items": { "type": "string" } },
+    "blocked": { "type": "boolean" },
+    "block_reason": { "type": "string" }
+  }
+}

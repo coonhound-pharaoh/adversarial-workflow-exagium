@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://anthropic.local/adversarial-document-workflow/revision_plan.schema.json",
+  "title": "Revision Plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "planner_id",
+    "summary",
+    "information_gathered",
+    "diagnosis",
+    "symptoms",
+    "consequences",
+    "proposed_actions",
+    "affected_files_or_sections",
+    "risks",
+    "acceptance_criteria",
+    "assumptions",
+    "unresolved_questions",
+    "evidence_items",
+    "confidence"
+  ],
+  "properties": {
+    "planner_id": { "type": "string", "minLength": 1 },
+    "summary": { "type": "string", "minLength": 1 },
+    "information_gathered": { "type": "array", "items": { "type": "string" } },
+    "diagnosis": { "type": "array", "items": { "type": "string" } },
+    "symptoms": { "type": "array", "items": { "type": "string" } },
+    "consequences": { "type": "array", "items": { "type": "string" } },
+    "proposed_actions": { "type": "array", "items": { "type": "string" } },
+    "affected_files_or_sections": { "type": "array", "items": { "type": "string" } },
+    "risks": { "type": "array", "items": { "type": "string" } },
+    "acceptance_criteria": { "type": "array", "items": { "type": "string" } },
+    "assumptions": { "type": "array", "items": { "type": "string" } },
+    "unresolved_questions": { "type": "array", "items": { "type": "string" } },
+    "evidence_items": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^EV-[0-9]{3,}$" }
+    },
+    "confidence": { "enum": ["low", "medium", "high"] }
+  }
+}

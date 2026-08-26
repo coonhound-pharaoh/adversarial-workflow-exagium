@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://anthropic.local/adversarial-document-workflow/verification_report.schema.json",
+  "title": "Verification Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "work_package_id",
+    "objective_trace",
+    "plan_trace",
+    "implementation_trace",
+    "validation_trace",
+    "incomplete_items",
+    "scope_violations",
+    "verdict"
+  ],
+  "properties": {
+    "work_package_id": { "type": "string", "pattern": "^WP-[0-9]{3,}$" },
+    "objective_trace": { "type": "string", "minLength": 1 },
+    "plan_trace": { "type": "string", "minLength": 1 },
+    "implementation_trace": { "type": "string", "minLength": 1 },
+    "validation_trace": { "type": "string", "minLength": 1 },
+    "incomplete_items": { "type": "array", "items": { "type": "string" } },
+    "scope_violations": { "type": "array", "items": { "type": "string" } },
+    "verdict": { "enum": ["verified", "verified_with_notes", "incomplete", "failed"] }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://anthropic.local/adversarial-document-workflow/evidence_item.schema.json",
+  "title": "Evidence Item",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "claim", "status", "source", "location", "confidence", "notes"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^EV-[0-9]{3,}$" },
+    "claim": { "type": "string", "minLength": 1 },
+    "status": { "enum": ["observed", "inferred", "assumed", "unresolved"] },
+    "source": { "type": "string", "minLength": 1 },
+    "location": { "type": "string" },
+    "confidence": { "enum": ["low", "medium", "high"] },
+    "notes": { "type": "string" }
+  }
+}

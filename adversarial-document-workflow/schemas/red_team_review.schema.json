@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://anthropic.local/adversarial-document-workflow/red_team_review.schema.json",
+  "title": "Red-Team Review",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "reviewer_id",
+    "review_lens",
+    "plans_reviewed",
+    "major_defects",
+    "minor_defects",
+    "unsupported_claims",
+    "missed_risks",
+    "recommended_corrections",
+    "blocking_issues",
+    "verdict"
+  ],
+  "properties": {
+    "reviewer_id": { "type": "string", "minLength": 1 },
+    "review_lens": { "type": "string", "minLength": 1 },
+    "plans_reviewed": { "type": "array", "items": { "type": "string" } },
+    "major_defects": { "type": "array", "items": { "type": "string" } },
+    "minor_defects": { "type": "array", "items": { "type": "string" } },
+    "unsupported_claims": { "type": "array", "items": { "type": "string" } },
+    "missed_risks": { "type": "array", "items": { "type": "string" } },
+    "recommended_corrections": { "type": "array", "items": { "type": "string" } },
+    "blocking_issues": { "type": "array", "items": { "type": "string" } },
+    "verdict": { "enum": ["pass", "pass_with_notes", "revise", "fail"] }
+  }
+}

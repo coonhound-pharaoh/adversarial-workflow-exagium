@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://anthropic.local/adversarial-document-workflow/objective_contract.schema.json",
+  "title": "Objective Contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "workflow_id",
+    "mode",
+    "rigor",
+    "objective",
+    "background",
+    "target_paths",
+    "in_scope",
+    "out_of_scope",
+    "constraints",
+    "audience",
+    "purpose",
+    "style_and_voice_rules",
+    "success_criteria",
+    "acceptance_checks",
+    "known_risks",
+    "open_questions",
+    "assumptions",
+    "user_approval_required_before"
+  ],
+  "properties": {
+    "workflow_id": { "type": "string", "minLength": 1 },
+    "mode": { "enum": ["create", "revise"] },
+    "rigor": { "enum": ["expedited", "standard", "high"] },
+    "objective": { "type": "string", "minLength": 1 },
+    "background": { "type": "string" },
+    "target_paths": { "type": "array", "items": { "type": "string" } },
+    "in_scope": { "type": "array", "items": { "type": "string" } },
+    "out_of_scope": { "type": "array", "items": { "type": "string" } },
+    "constraints": { "type": "array", "items": { "type": "string" } },
+    "audience": { "type": "string", "minLength": 1 },
+    "purpose": { "enum": ["inform", "persuade", "instruct", "entertain", "record"] },
+    "genre_and_form": { "type": "string" },
+    "style_and_voice_rules": { "type": "array", "items": { "type": "string" } },
+    "success_criteria": { "type": "array", "items": { "type": "string" } },
+    "acceptance_checks": { "type": "array", "items": { "type": "string" } },
+    "known_risks": { "type": "array", "items": { "type": "string" } },
+    "open_questions": { "type": "array", "items": { "type": "string" } },
+    "assumptions": { "type": "array", "items": { "type": "string" } },
+    "user_approval_required_before": {
+      "type": "array",
+      "items": {
+        "enum": ["drafting", "large_rewrite", "destructive_change", "canon_change", "publication"]
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://anthropic.local/adversarial-document-workflow/integrated_revision_plan.schema.json",
+  "title": "Integrated Revision Plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "summary",
+    "selected_strategy",
+    "rejected_alternatives",
+    "resolved_discrepancies",
+    "unresolved_issues",
+    "final_actions",
+    "work_package_strategy",
+    "risk_register",
+    "validation_strategy",
+    "acceptance_criteria",
+    "evidence_items"
+  ],
+  "properties": {
+    "summary": { "type": "string", "minLength": 1 },
+    "selected_strategy": { "type": "string", "minLength": 1 },
+    "rejected_alternatives": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["alternative", "reason_rejected"],
+        "properties": {
+          "alternative": { "type": "string" },
+          "reason_rejected": { "type": "string" }
+        }
+      }
+    },
+    "resolved_discrepancies": { "type": "array", "items": { "type": "string" } },
+    "unresolved_issues": { "type": "array", "items": { "type": "string" } },
+    "final_actions": { "type": "array", "items": { "type": "string" } },
+    "work_package_strategy": { "type": "array", "items": { "type": "string" } },
+    "risk_register": { "type": "array", "items": { "type": "string" } },
+    "validation_strategy": { "type": "array", "items": { "type": "string" } },
+    "acceptance_criteria": { "type": "array", "items": { "type": "string" } },
+    "evidence_items": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^EV-[0-9]{3,}$" }
+    }
+  }
+}

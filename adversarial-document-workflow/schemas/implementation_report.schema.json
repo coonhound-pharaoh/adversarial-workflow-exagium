@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://anthropic.local/adversarial-document-workflow/implementation_report.schema.json",
+  "title": "Implementation Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "work_package_id",
+    "summary",
+    "files_changed",
+    "sections_changed",
+    "style_rules_applied",
+    "checks_performed",
+    "deviations_from_plan",
+    "known_issues",
+    "evidence_items"
+  ],
+  "properties": {
+    "work_package_id": { "type": "string", "pattern": "^WP-[0-9]{3,}$" },
+    "summary": { "type": "string", "minLength": 1 },
+    "files_changed": { "type": "array", "items": { "type": "string" } },
+    "sections_changed": { "type": "array", "items": { "type": "string" } },
+    "style_rules_applied": { "type": "array", "items": { "type": "string" } },
+    "checks_performed": { "type": "array", "items": { "type": "string" } },
+    "deviations_from_plan": { "type": "array", "items": { "type": "string" } },
+    "known_issues": { "type": "array", "items": { "type": "string" } },
+    "evidence_items": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^EV-[0-9]{3,}$" }
+    }
+  }
+}

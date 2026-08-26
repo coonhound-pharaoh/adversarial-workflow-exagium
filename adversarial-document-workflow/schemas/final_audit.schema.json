@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://anthropic.local/adversarial-document-workflow/final_audit.schema.json",
+  "title": "Final Audit",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "workflow_id",
+    "objective",
+    "final_status",
+    "completed_work_packages",
+    "failed_or_blocked_work_packages",
+    "evidence_summary",
+    "remaining_risks",
+    "recommended_next_action"
+  ],
+  "properties": {
+    "workflow_id": { "type": "string", "minLength": 1 },
+    "objective": { "type": "string", "minLength": 1 },
+    "final_status": {
+      "enum": [
+        "approved",
+        "approved_with_disclosed_risks",
+        "remediation_required",
+        "rejected",
+        "blocked_pending_user_decision"
+      ]
+    },
+    "completed_work_packages": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^WP-[0-9]{3,}$" }
+    },
+    "failed_or_blocked_work_packages": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^WP-[0-9]{3,}$" }
+    },
+    "evidence_summary": { "type": "array", "items": { "type": "string" } },
+    "remaining_risks": { "type": "array", "items": { "type": "string" } },
+    "recommended_next_action": { "type": "string" }
+  }
+}
